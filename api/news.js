@@ -60,6 +60,40 @@ function pick(block, tag) {
   return m ? decode(m[1]) : "";
 }
 
+/* La foto de la noticia, tal como la publica el medio: así la imagen va
+   acorde al titular y no hay que adivinarla. */
+function pickImage(block) {
+  const limpia = (u) => {
+    if (!u) return "";
+    let url = u.trim().replace(/&amp;/g, "&");
+    if (url.startsWith("//")) url = "https:" + url;
+    if (!/^https?:\/\//i.test(url)) return "";
+    /* descartamos tracking, logos y miniaturas vacías */
+    if (/\.(svg|gif)$/i.test(url)) return "";
+    return url;
+  };
+
+  /* algunos medios escapan el HTML dentro de CDATA: lo abrimos */
+  const texto = block
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"');
+
+  const patrones = [
+    /<media:content[^>]*\burl="([^"]+)"/i,
+    /<media:thumbnail[^>]*\burl="([^"]+)"/i,
+    /<enclosure[^>]*\burl="([^"]+)"/i,
+    /<img[^>]*\bsrc="([^"]+)"/i,
+  ];
+
+  for (const re of patrones) {
+    const m = texto.match(re);
+    const url = m ? limpia(m[1]) : "";
+    if (url) return url;
+  }
+  return "";
+}
+
 function categorize(text) {
   const t = text.toLowerCase();
   for (const c of CATS) {
@@ -91,7 +125,7 @@ async function loadFeed(feed) {
         const link = pick(block, "link");
         const date = pick(block, "pubDate") || pick(block, "dc:date");
         const desc = shorten(pick(block, "description"), 200);
-        return { title, link, date, desc, source: feed.name };
+        return { title, link, date, desc, img: pickImage(block), source: feed.name };
       })
       .filter((n) => n.title && n.link);
   } catch (e) {
@@ -128,6 +162,7 @@ module.exports = async function handler(req, res) {
       title: n.title,
       link: n.link,
       desc: n.desc,
+      img: n.img || null,
       source: n.source,
       cat: n.cat,
       date: n.time ? new Date(n.time).toISOString() : null,

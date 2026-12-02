@@ -1039,11 +1039,15 @@
       grid.innerHTML = top
         .map((n, i) => {
           const foto = fotoPara(n, i);
+          const local = "../imgs/" + foto.año + "/" + foto.file + ".webp";
+          /* la foto que publica el medio va con su titular; si falta o el
+             medio no permite enlazarla, se cae a una foto del equipo */
+          const src = n.img ? escapeHtml(n.img) : local;
           return (
             '<a class="news-card" href="' + escapeHtml(n.link) + '" target="_blank" rel="noopener">' +
               '<div class="news-media">' +
-                '<img src="../imgs/' + foto.año + "/" + foto.file +
-                '.webp" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'../imgs/2026/amr26.webp\'" />' +
+                '<img src="' + src + '" alt="" loading="lazy" referrerpolicy="no-referrer" ' +
+                'onerror="this.onerror=null;this.src=\'' + local + '\'" />' +
               "</div>" +
               '<div class="news-body">' +
                 '<span class="news-tag">' + escapeHtml(n.source) + "</span>" +

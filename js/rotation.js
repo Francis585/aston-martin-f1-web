@@ -532,6 +532,32 @@
     return ok.length >= 2 ? ok : orden.slice(0, Math.min(3, orden.length));
   }
 
+  /* Fuera de la portada y del escaparate del coche: coches de calle y
+     coche de seguridad. La web es de la escudería de F1, no del concesionario. */
+  var NO_F1 = /roadster|vantage|safety car/i;
+
+  function soloF1(lista) {
+    return (lista || []).filter(function (f) {
+      return f && f.file && !NO_F1.test(f.file + " " + (f.pie || ""));
+    });
+  }
+
+  /* Las más recientes de todo el manifiesto (portada + galería, sin repetir):
+     así, aunque el script semanal meta coches de calle en «portada», la
+     portada sigue llenándose con fotos de F1. */
+  function f1Recientes(m, maxDias, tope) {
+    var vistas = {};
+    var todas = [];
+    ["portada", "galeria"].forEach(function (g) {
+      soloF1(m.grupos[g]).forEach(function (f) {
+        if (vistas[f.file]) return;
+        vistas[f.file] = 1;
+        todas.push(f);
+      });
+    });
+    return vigentes(todas, maxDias).slice(0, tope);
+  }
+
   function aplicarManifiesto(m) {
     if (!m || !m.grupos) return;
     var maxDias = (m.vida && m.vida.vigente_dias) || VIDA_POR_DEFECTO;
@@ -548,13 +574,11 @@
     /* solo las 6 más recientes: cuando llega material nuevo, las viejas
        salen del pool y no vuelven a aparecer */
     var p = intercalar(
-      vigentes(m.grupos.portada, maxDias)
-        .slice(0, 6)
-        .map(function (f) {
-          return f.file;
-        })
+      f1Recientes(m, maxDias, 6).map(function (f) {
+        return f.file;
+      })
     );
-    var c = intercalar(vigentes(m.grupos.coche, maxDias).map(function (f) {
+    var c = intercalar(vigentes(soloF1(m.grupos.coche), maxDias).map(function (f) {
       return f.file;
     }));
 
