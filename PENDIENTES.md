@@ -15,6 +15,20 @@ Repo: https://github.com/Francis585/aston-martin-f1-web (privado)
   tabla local solo como respaldo.
 - **Mari Boya**: `/api/academia` (clasificación F2 de Wikipedia, cache 1 h) + respaldo en `f1-data.js`.
 
+## Hecho (2/12/2026)
+
+- **La API de F1 pasa por casa**: `api/f1.js` hace de puente hacia jolpica con caché de 6 h.
+  Motivo: desde su red (Telefónica) `api.jolpi.ca` no responde —DNS correcto, TCP a 188.114.96.5
+  se queda colgado— y la galería por circuito y la clasificación salían vacías ("Sincronizando
+  datos…", "Cargando galería de circuitos…", próximo/último GP con «—»). Ahora el navegador solo
+  habla con el dominio de la web y es Vercel quien consulta la API.
+- Las seis llamadas de `js/index.js` y la de `js/rotation.js` usan `/api/f1?p=…`.
+- **Faltan fotos de circuito** en las rondas 13, 14, 15, 16, 20 y 21 (no hay `imgs/circuitos/fotos/NN.webp`);
+  esas tarjetas caen al trazado del circuito. Hay 18 fotos para 22 carreras disputadas.
+- Pendiente de mirar: al desplazar la página en un navegador sin GPU, el repintado se atasca
+  (varios `backdrop-filter` fijos). En un equipo normal no se nota; si se ve lento, empezar por el
+  filete difuminado de la cabecera.
+
 ## Cola para la próxima sesión
 
 1. **Retratos en la portada** (pilotos + Adrian Newey): hay fotos CC en Commons.
