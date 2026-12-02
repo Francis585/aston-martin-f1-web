@@ -379,10 +379,13 @@
     return heroImg.src.split("/").pop().replace(/\.webp.*$/, "");
   }
 
-  /* la banda dice de cuándo es la foto que se está viendo */
+  /* la banda dice de cuándo es la foto que se está viendo.
+     Solo se usa el pie si está escrito a mano (los curados llevan «·»);
+     los títulos crudos de Wikimedia no valen como pie. */
   function pintarPie(fichero) {
     if (!bandPie || !fichero) return;
-    bandPie.textContent = PIES[fichero] || "AMR26 · 2026";
+    var pie = PIES[fichero] || "";
+    bandPie.textContent = pie.indexOf("·") !== -1 ? pie : "AMR26 · 2026";
   }
 
   function pintarBand() {
