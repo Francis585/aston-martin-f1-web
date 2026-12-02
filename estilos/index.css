@@ -2595,11 +2595,19 @@ p {
 
 .live-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  /* 6 datos: en 3 columnas quedan dos filas completas, sin huecos */
+  grid-template-columns: repeat(3, 1fr);
   gap: 1px;
   margin-top: 22px;
   background: var(--line);
   border: 1px solid var(--line);
+}
+
+/* en pantallas anchas, los seis datos en una sola fila */
+@media (min-width: 1000px) {
+  .live-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
 }
 
 .live-stat {
