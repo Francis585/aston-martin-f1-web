@@ -978,9 +978,37 @@
         if (fr.ok) {
           const fj = await fr.json();
           const año = new Date().getFullYear();
-          fotos = ((fj.grupos && fj.grupos.portada) || [])
-            .filter((f) => f && f.file)
-            .map((f) => ({ file: f.file, año: f.temporada || año }));
+          const grupos = fj.grupos || {};
+          /* portada + galería: 3 titulares necesitan 3 fotos distintas */
+          const vistas = new Set();
+          ["portada", "galeria"].forEach((g) => {
+            (grupos[g] || []).forEach((f) => {
+              if (!f || !f.file || vistas.has(f.file)) return;
+              vistas.add(f.file);
+              fotos.push({
+                file: f.file,
+                año: f.temporada || año,
+                pie: f.pie || "",
+              });
+            });
+          });
+          /* fuera lo que no es una foto de carreras (coches de calle, coche de
+             seguridad, paseos): en una tarjeta de noticias desentonan */
+          const NO_NOTICIA = /roadster|vantage v8|safety car|show car|walk/i;
+          const soloCarrera = fotos.filter((f) => !NO_NOTICIA.test(f.file + " " + f.pie));
+          if (soloCarrera.length >= 3) fotos = soloCarrera;
+
+          /* en una tarjeta de noticias pega antes una foto de pista que una
+             de museo o un retrato de estudio */
+          const puntua = (f) => {
+            const t = (f.file + " " + f.pie).toLowerCase();
+            let p = 0;
+            if (/grand prix|\bgp\b|fia-f1/.test(t)) p -= 3;
+            if (/collection hall|show car/.test(t)) p += 3;
+            if (/-card$|retrato/.test(f.file)) p += 1;
+            return p;
+          };
+          fotos.sort((a, b) => puntua(a) - puntua(b));
         }
       } catch (e) {}
 
@@ -993,13 +1021,15 @@
       /* la foto va con la noticia: Alonso, Stroll, coche o equipo */
       const usadas = new Set();
       const porTema = {
-        alonso: fotos.filter((f) => /alonso/i.test(f.file)),
-        stroll: fotos.filter((f) => /stroll/i.test(f.file)),
-        coche: fotos.filter((f) => /amr|coche/i.test(f.file)),
+        alonso: fotos.filter((f) => /alonso/i.test(f.file + " " + f.pie)),
+        stroll: fotos.filter((f) => /stroll/i.test(f.file + " " + f.pie)),
+        coche: fotos.filter((f) => /amr|coche|monoplaza/i.test(f.file + " " + f.pie)),
       };
       const fotoPara = (n, idx) => {
-        const pool = porTema[n.cat] && porTema[n.cat].length ? porTema[n.cat] : fotos;
-        const libre = pool.find((f) => !usadas.has(f.file));
+        const tema = porTema[n.cat] || [];
+        /* primero una foto libre del tema; si no queda, cualquiera sin usar */
+        const pool = tema.length ? tema : fotos;
+        const libre = pool.find((f) => !usadas.has(f.file)) || fotos.find((f) => !usadas.has(f.file));
         const elegida = libre || pool[idx % pool.length] || fotos[idx % fotos.length];
         if (elegida) usadas.add(elegida.file);
         return elegida || { file: "amr26", año: new Date().getFullYear() };
