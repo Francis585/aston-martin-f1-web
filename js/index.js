@@ -10,6 +10,19 @@
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Puente propio hacia la API de F1 (api/f1.js): el navegador solo habla
+     con este dominio, así funciona aunque la red del visitante bloquee
+     api.jolpi.ca, y Vercel cachea la respuesta en el borde. */
+  const f1u = (ruta, params) => {
+    const q = new URLSearchParams({ p: ruta });
+    if (params) {
+      Object.keys(params).forEach((k) => {
+        if (params[k] != null) q.set(k, params[k]);
+      });
+    }
+    return "/api/f1?" + q.toString();
+  };
+
   /* ---------- 1. Header, progreso y botón subir ---------- */
   const header = $("#siteHeader");
   const progress = $("#scrollProgress");
@@ -299,10 +312,7 @@
 
     while (offset < total && offset < 2000) {
       const res = await fetch(
-        "https://api.jolpi.ca/ergast/f1/" +
-          year +
-          "/results.json?limit=100&offset=" +
-          offset,
+        f1u(year + "/results.json", { limit: 100, offset: offset }),
         { headers: { Accept: "application/json" } }
       );
       if (!res.ok) throw new Error("HTTP " + res.status);
@@ -428,7 +438,7 @@
 
     try {
       const res = await fetch(
-        "https://api.jolpi.ca/ergast/f1/" + currentYear + "/constructorstandings.json",
+        f1u(currentYear + "/constructorstandings.json"),
         { headers: { Accept: "application/json" } }
       );
       if (!res.ok) throw new Error("HTTP " + res.status);
@@ -586,7 +596,7 @@
 
     try {
       const res = await fetch(
-        "https://api.jolpi.ca/ergast/f1/" + currentYear + ".json",
+        f1u(currentYear + ".json"),
         { headers: { Accept: "application/json" } }
       );
       if (!res.ok) throw new Error("HTTP " + res.status);
@@ -1471,7 +1481,7 @@
 
     try {
       const res = await fetch(
-        "https://api.jolpi.ca/ergast/f1/" + year + "/driverstandings.json?limit=100"
+        f1u(year + "/driverstandings.json", { limit: 100 })
       );
       if (!res.ok) return;
       const data = await res.json();
@@ -1679,7 +1689,7 @@
 
     try {
       const res = await fetch(
-        "https://api.jolpi.ca/ergast/f1/" + currentYear + "/constructorstandings.json?limit=20",
+        f1u(currentYear + "/constructorstandings.json", { limit: 20 }),
         { headers: { Accept: "application/json" } }
       );
       if (!res.ok) throw new Error("HTTP " + res.status);
@@ -1760,10 +1770,7 @@
       /* Una petición por año, con reintento: si una falla, no se pierde el año. */
       for (let i = 0; i < years.length; i++) {
         const year = years[i];
-        const url =
-          "https://api.jolpi.ca/ergast/f1/" +
-          year +
-          "/constructors/aston_martin/results.json?limit=2000";
+        const url = f1u(year + "/constructors/aston_martin/results.json", { limit: 2000 });
 
         let json = null;
         for (let attempt = 0; attempt < 3 && !json; attempt++) {

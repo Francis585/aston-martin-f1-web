@@ -230,7 +230,7 @@
      el «próximo GP» funcionan también la temporada que viene. */
   (function cargarCalendario() {
     var añoActual = new Date().getFullYear();
-    fetch("https://api.jolpi.ca/ergast/f1/" + añoActual + ".json", {
+    fetch("/api/f1?p=" + encodeURIComponent(añoActual + ".json"), {
       headers: { Accept: "application/json" },
     })
       .then(function (r) { return r.ok ? r.json() : null; })

@@ -25,10 +25,18 @@ Se actualiza en cada renovación automática.
   https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Aston_Martin_-_AMR26.jpg
 - imgs/2026/amr26-zandvoort.webp — Steffen Prößdorf (CC BY-SA 4.0)
   https://commons.wikimedia.org/wiki/File:2026-08-23_Motorsport,_Formel_1,_Großer_Preis_der_Niederlande_2026_STP_2912.jpg
+- imgs/2026/aston-martin-austin-s-amr25-show-car-55331365917.webp — Piper McCorkle (CC BY 4.0)
+  https://commons.wikimedia.org/wiki/File:Aston_Martin_Austin's_AMR25_show_car_(55331365917).jpg
 - imgs/2026/aston-martin-f1-car-55382810627.webp — Jason Puddephatt (CC BY-SA 4.0)
   https://commons.wikimedia.org/wiki/File:Aston_Martin_F1_Car_(55382810627).jpg
+- imgs/2026/aston-martin-vantage-roadster-f1-edition-img-664.webp — Alexander Migl (CC BY-SA 4.0)
+  https://commons.wikimedia.org/wiki/File:Aston_Martin_Vantage_Roadster_F1_Edition_IMG_6649.jpg
+- imgs/2026/aston-martin-vantage-v8-f1-safety-car-silverston.webp — BWard 1997 (CC BY 4.0)
+  https://commons.wikimedia.org/wiki/File:Aston_Martin_Vantage_V8_F1_Safety_Car_-_Silverstone_Museum_1-7-2026.jpg
 - imgs/2026/f1-2026-aston-martin-f1-team-aston-martin-amr26-.webp — Der Alf (CC BY 4.0)
   https://commons.wikimedia.org/wiki/File:F1_2026,_Aston_Martin_F1_Team,_Aston_Martin_AMR26,_Lance_Stroll,_Spa_Francorchamps_(55424594532).jpg
+- imgs/2026/fernando-alonso-at-the-melbourne-walk-during-the.webp — Yu Chu Chin (CC BY-SA 4.0)
+  https://commons.wikimedia.org/wiki/File:Fernando_Alonso_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8395).jpg
 - imgs/2026/fia-f1-austria-2026-nr-14-alonso-2.webp — Lukas Raich (CC BY-SA 4.0)
   https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2026_Nr._14_Alonso_(2).jpg
 - imgs/2026/fia-f1-austria-2026-nr-14-alonso-4.webp — Lukas Raich (CC BY-SA 4.0)

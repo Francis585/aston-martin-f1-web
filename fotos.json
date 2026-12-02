@@ -4,6 +4,30 @@
   "grupos": {
     "portada": [
       {
+        "file": "fernando-alonso-at-the-melbourne-walk-during-the",
+        "alta": "2026-12-01",
+        "temporada": 2026,
+        "pie": "Fernando Alonso at the Melbourne Walk during the 2026 Australian Grand"
+      },
+      {
+        "file": "aston-martin-austin-s-amr25-show-car-55331365917",
+        "alta": "2026-12-01",
+        "temporada": 2026,
+        "pie": "Aston Martin Austin's AMR25 show car (55331365917)"
+      },
+      {
+        "file": "aston-martin-vantage-v8-f1-safety-car-silverston",
+        "alta": "2026-12-01",
+        "temporada": 2026,
+        "pie": "The Aston Martin Vantage V8 used at F1's primary safety car from the e"
+      },
+      {
+        "file": "aston-martin-vantage-roadster-f1-edition-img-664",
+        "alta": "2026-12-01",
+        "temporada": 2026,
+        "pie": "Aston_Martin_Vantage_Roadster_F1_Edition in Filderstadt"
+      },
+      {
         "file": "p1024318-dxo-55596184363",
         "alta": "2026-11-23",
         "temporada": 2026,
@@ -14,25 +38,33 @@
         "alta": "2026-11-23",
         "temporada": 2026,
         "pie": "Aston Martin AMR26 de Fernando Alonso en el Honda Collection Hall (II)"
-      },
-      {
-        "file": "p1024308-dxo-55596073206",
-        "alta": "2026-11-23",
-        "temporada": 2026,
-        "pie": "Aston Martin AMR26 de Fernando Alonso en el Honda Collection Hall (I)"
-      },
-      {
-        "file": "alonso-japon",
-        "alta": "2026-11-13",
-        "temporada": 2026
-      },
-      {
-        "file": "f1-2026-aston-martin-f1-team-aston-martin-amr26-",
-        "alta": "2026-11-13",
-        "temporada": 2026
       }
     ],
     "coche": [
+      {
+        "file": "fernando-alonso-at-the-melbourne-walk-during-the",
+        "alta": "2026-12-01",
+        "temporada": 2026,
+        "pie": "Fernando Alonso at the Melbourne Walk during the 2026 Australian Grand"
+      },
+      {
+        "file": "aston-martin-austin-s-amr25-show-car-55331365917",
+        "alta": "2026-12-01",
+        "temporada": 2026,
+        "pie": "Aston Martin Austin's AMR25 show car (55331365917)"
+      },
+      {
+        "file": "aston-martin-vantage-v8-f1-safety-car-silverston",
+        "alta": "2026-12-01",
+        "temporada": 2026,
+        "pie": "The Aston Martin Vantage V8 used at F1's primary safety car from the e"
+      },
+      {
+        "file": "aston-martin-vantage-roadster-f1-edition-img-664",
+        "alta": "2026-12-01",
+        "temporada": 2026,
+        "pie": "Aston_Martin_Vantage_Roadster_F1_Edition in Filderstadt"
+      },
       {
         "file": "p1024318-dxo-55596184363",
         "alta": "2026-11-23",
@@ -56,27 +88,15 @@
         "alta": "2026-11-16",
         "temporada": 2026,
         "pie": "F1 2026, Aston Martin F1 Team, Aston Martin AMR26, Lance Stroll, Spa F"
-      },
-      {
-        "file": "aston-martin-f1-car-55382810627",
-        "alta": "2026-11-16",
-        "temporada": 2026,
-        "pie": "British Grand Prix 2026 Silverstone"
-      },
-      {
-        "file": "fia-f1-austria-2026-nr-34-crawford-2",
-        "alta": "2026-11-16",
-        "temporada": 2026,
-        "pie": "FIA F1 Austria 2026 Nr. 34 Crawford (2)"
-      },
-      {
-        "file": "fia-f1-austria-2026-nr-34-crawford-1",
-        "alta": "2026-11-16",
-        "temporada": 2026,
-        "pie": "FIA F1 Austria 2026 Nr. 34 Crawford (1)"
       }
     ],
     "panoramica": [
+      {
+        "file": "aston-martin-austin-s-amr25-show-car-55331365917",
+        "alta": "2026-12-01",
+        "temporada": 2026,
+        "pie": "Aston Martin Austin's AMR25 show car (55331365917)"
+      },
       {
         "file": "2026-chinese-gp-aston-martin-lance-stroll-fp1",
         "alta": "2026-11-13",
@@ -88,15 +108,33 @@
         "alta": "2026-11-13",
         "temporada": 2026,
         "pie": "Test de pretemporada · Montmeló, febrero 2026"
-      },
-      {
-        "file": "amr26",
-        "alta": "2026-11-13",
-        "temporada": 2026,
-        "pie": "Render oficial · AMR26 2026"
       }
     ],
     "galeria": [
+      {
+        "file": "fernando-alonso-at-the-melbourne-walk-during-the",
+        "alta": "2026-12-01",
+        "temporada": 2026,
+        "pie": "Fernando Alonso at the Melbourne Walk during the 2026 Australian Grand"
+      },
+      {
+        "file": "aston-martin-austin-s-amr25-show-car-55331365917",
+        "alta": "2026-12-01",
+        "temporada": 2026,
+        "pie": "Aston Martin Austin's AMR25 show car (55331365917)"
+      },
+      {
+        "file": "aston-martin-vantage-v8-f1-safety-car-silverston",
+        "alta": "2026-12-01",
+        "temporada": 2026,
+        "pie": "The Aston Martin Vantage V8 used at F1's primary safety car from the e"
+      },
+      {
+        "file": "aston-martin-vantage-roadster-f1-edition-img-664",
+        "alta": "2026-12-01",
+        "temporada": 2026,
+        "pie": "Aston_Martin_Vantage_Roadster_F1_Edition in Filderstadt"
+      },
       {
         "file": "p1024318-dxo-55596184363",
         "alta": "2026-11-23",
@@ -114,6 +152,12 @@
         "alta": "2026-11-23",
         "temporada": 2026,
         "pie": "Aston Martin AMR26 de Fernando Alonso en el Honda Collection Hall (I)"
+      },
+      {
+        "file": "2023-aston-martin-vantage-roadster-f1-edition",
+        "alta": "2026-11-23",
+        "temporada": 2026,
+        "pie": "Aston Martin Vantage Roadster F1 Edition (Bangkok)"
       },
       {
         "file": "aston-martin-f1-car-55382810627",
@@ -235,12 +279,6 @@
         "file": "stroll-australia",
         "alta": "2026-03-08",
         "temporada": 2026
-      },
-      {
-        "file": "2023-aston-martin-vantage-roadster-f1-edition",
-        "alta": "2026-11-23",
-        "temporada": 2026,
-        "pie": "Aston Martin Vantage Roadster F1 Edition (Bangkok)"
       }
     ],
     "ficha": [
@@ -391,6 +429,26 @@
       "autor": "Chanokchon",
       "lic": "CC BY-SA 4.0",
       "fuente": "https://commons.wikimedia.org/wiki/File:2023_Aston_Martin_Vantage_Roadster_F1_Edition.jpg"
+    },
+    "aston-martin-vantage-roadster-f1-edition-img-664": {
+      "autor": "Alexander Migl",
+      "lic": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Aston_Martin_Vantage_Roadster_F1_Edition_IMG_6649.jpg"
+    },
+    "aston-martin-vantage-v8-f1-safety-car-silverston": {
+      "autor": "BWard 1997",
+      "lic": "CC BY 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Aston_Martin_Vantage_V8_F1_Safety_Car_-_Silverstone_Museum_1-7-2026.jpg"
+    },
+    "aston-martin-austin-s-amr25-show-car-55331365917": {
+      "autor": "Piper McCorkle",
+      "lic": "CC BY 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Aston_Martin_Austin's_AMR25_show_car_(55331365917).jpg"
+    },
+    "fernando-alonso-at-the-melbourne-walk-during-the": {
+      "autor": "Yu Chu Chin",
+      "lic": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Fernando_Alonso_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8395).jpg"
     }
   },
   "vetadas": [
