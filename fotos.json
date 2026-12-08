@@ -4,6 +4,18 @@
   "grupos": {
     "portada": [
       {
+        "file": "stroll-zandvoort-2026-2",
+        "alta": "2026-12-08",
+        "temporada": 2026,
+        "pie": "Lance Stroll en el GP de los Países Bajos 2026 (Zandvoort)"
+      },
+      {
+        "file": "stroll-zandvoort-2026-1",
+        "alta": "2026-12-08",
+        "temporada": 2026,
+        "pie": "Lance Stroll en el GP de los Países Bajos 2026 (Zandvoort)"
+      },
+      {
         "file": "fernando-alonso-at-the-melbourne-walk-during-the",
         "alta": "2026-12-01",
         "temporada": 2026,
@@ -26,22 +38,22 @@
         "alta": "2026-12-01",
         "temporada": 2026,
         "pie": "Aston_Martin_Vantage_Roadster_F1_Edition in Filderstadt"
-      },
-      {
-        "file": "p1024318-dxo-55596184363",
-        "alta": "2026-11-23",
-        "temporada": 2026,
-        "pie": "Aston Martin AMR26 de Fernando Alonso en el Honda Collection Hall (III)"
-      },
-      {
-        "file": "p1015962-dxo-55596183953",
-        "alta": "2026-11-23",
-        "temporada": 2026,
-        "pie": "Aston Martin AMR26 de Fernando Alonso en el Honda Collection Hall (II)"
       }
     ],
     "coche": [
       {
+        "file": "stroll-zandvoort-2026-2",
+        "alta": "2026-12-08",
+        "temporada": 2026,
+        "pie": "Lance Stroll en el GP de los Países Bajos 2026 (Zandvoort)"
+      },
+      {
+        "file": "stroll-zandvoort-2026-1",
+        "alta": "2026-12-08",
+        "temporada": 2026,
+        "pie": "Lance Stroll en el GP de los Países Bajos 2026 (Zandvoort)"
+      },
+      {
         "file": "fernando-alonso-at-the-melbourne-walk-during-the",
         "alta": "2026-12-01",
         "temporada": 2026,
@@ -76,18 +88,6 @@
         "alta": "2026-11-23",
         "temporada": 2026,
         "pie": "Aston Martin AMR26 de Fernando Alonso en el Honda Collection Hall (II)"
-      },
-      {
-        "file": "p1024308-dxo-55596073206",
-        "alta": "2026-11-23",
-        "temporada": 2026,
-        "pie": "Aston Martin AMR26 de Fernando Alonso en el Honda Collection Hall (I)"
-      },
-      {
-        "file": "f1-2026-aston-martin-f1-team-aston-martin-amr26-",
-        "alta": "2026-11-16",
-        "temporada": 2026,
-        "pie": "F1 2026, Aston Martin F1 Team, Aston Martin AMR26, Lance Stroll, Spa F"
       }
     ],
     "panoramica": [
@@ -111,6 +111,18 @@
       }
     ],
     "galeria": [
+      {
+        "file": "stroll-zandvoort-2026-2",
+        "alta": "2026-12-08",
+        "temporada": 2026,
+        "pie": "Lance Stroll en el GP de los Países Bajos 2026 (Zandvoort)"
+      },
+      {
+        "file": "stroll-zandvoort-2026-1",
+        "alta": "2026-12-08",
+        "temporada": 2026,
+        "pie": "Lance Stroll en el GP de los Países Bajos 2026 (Zandvoort)"
+      },
       {
         "file": "fernando-alonso-at-the-melbourne-walk-during-the",
         "alta": "2026-12-01",
@@ -283,6 +295,18 @@
     ],
     "ficha": [
       {
+        "file": "stroll-zandvoort-2026-2",
+        "alta": "2026-12-08",
+        "temporada": 2026,
+        "pie": "Lance Stroll en el GP de los Países Bajos 2026 (Zandvoort)"
+      },
+      {
+        "file": "stroll-zandvoort-2026-1",
+        "alta": "2026-12-08",
+        "temporada": 2026,
+        "pie": "Lance Stroll en el GP de los Países Bajos 2026 (Zandvoort)"
+      },
+      {
         "file": "amr26",
         "alta": "2026-11-13",
         "temporada": 2026,
@@ -295,12 +319,6 @@
         "temporada": 2026,
         "encuadre": "50% 62%",
         "pie": "Test de pretemporada · Montmeló, febrero 2026"
-      },
-      {
-        "file": "amr26-china",
-        "alta": "2026-11-13",
-        "temporada": 2026,
-        "encuadre": "50% 55%"
       }
     ]
   },
@@ -449,6 +467,16 @@
       "autor": "Yu Chu Chin",
       "lic": "CC BY-SA 4.0",
       "fuente": "https://commons.wikimedia.org/wiki/File:Fernando_Alonso_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8395).jpg"
+    },
+    "stroll-zandvoort-2026-1": {
+      "autor": "Steffen Prößdorf",
+      "lic": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:2026-08-21_Motorsport,_Formel_1,_Großer_Preis_der_Niederlande_2026_STP_2228.jpg"
+    },
+    "stroll-zandvoort-2026-2": {
+      "autor": "Steffen Prößdorf",
+      "lic": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:2026-08-23_Motorsport,_Formel_1,_Großer_Preis_der_Niederlande_2026_STP_2946.jpg"
     }
   },
   "vetadas": [

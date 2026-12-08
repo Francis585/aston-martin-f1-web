@@ -59,3 +59,7 @@ Se actualiza en cada renovación automática.
   https://commons.wikimedia.org/wiki/File:P1024318_DxO_(55596184363).jpg
 - imgs/2026/stroll-austria-1.webp — Lukas Raich (CC BY-SA 4.0)
   https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2026_Nr._18_Stroll_(3).jpg
+- imgs/2026/stroll-zandvoort-2026-1.webp — Steffen Prößdorf (CC BY-SA 4.0)
+  https://commons.wikimedia.org/wiki/File:2026-08-21_Motorsport,_Formel_1,_Großer_Preis_der_Niederlande_2026_STP_2228.jpg
+- imgs/2026/stroll-zandvoort-2026-2.webp — Steffen Prößdorf (CC BY-SA 4.0)
+  https://commons.wikimedia.org/wiki/File:2026-08-23_Motorsport,_Formel_1,_Großer_Preis_der_Niederlande_2026_STP_2946.jpg

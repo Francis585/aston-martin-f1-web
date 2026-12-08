@@ -7,7 +7,7 @@
    la ficha del coche las que superan la vida útil (la galería las guarda).
    Uso: node scripts/renovar-fotos.mjs [maxNuevas]
    ========================================================= */
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -55,8 +55,8 @@ function gpsRecientes(n) {
 const BUSQUEDAS = [
   "Aston Martin AMR26",
   "Aston Martin F1 2026",
-  "Fernando Alonso 2026",
-  "Lance Stroll 2026",
+  "Fernando Alonso Aston Martin 2026",
+  "Lance Stroll Aston Martin 2026",
   "Aston Martin Aramco 2026",
   ...gpsRecientes(2).flatMap((gp) => [
     "2026 " + gp + " Aston Martin",
@@ -75,11 +75,27 @@ const yaFicheros = new Set(Object.values(manifiesto.grupos).flat().map((f) => f.
 const dias = (iso) => Math.floor((Date.now() - new Date(iso + "T12:00:00")) / 86400000);
 const limpio = (t) => t.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 
+function esRelevante(titulo, pie, categorias) {
+  const texto = (titulo + " " + pie + " " + categorias.join(" ")).toLowerCase();
+  const vetos = ["sepulcro", "figura yacente", "escultura", "sculpture", "painting", "drawing", "grabado", "monumento", "coat of arms", "escudo de", "banknote", "marlaska", "council of the european", "portrait of", "retrato de", "aston villa", "villa park"];
+  if (vetos.some((v) => texto.includes(v))) return false;
+  if (texto.includes("aston") || texto.includes("amr2") || texto.includes("amr3")) return true;
+  const deF1 = categorias.some((c) => {
+    const t = c.toLowerCase();
+    return t.includes("grand prix") || t.includes("formula one") || t.includes("paddock");
+  });
+  const piloto = texto.includes("fernando alonso") || texto.includes("lance stroll");
+  const otros = ["mclaren", "ferrari", "red bull", "williams", "haas", "alpine", "sauber", "racing bulls", "alphatauri", "renault", "toro rosso", "toyota", "mercedes-amg"];
+  const ajeno = otros.some((e) => texto.includes(e));
+  return deF1 && piloto && !ajeno;
+}
+
 function buscar(termino) {
   const qs = new URLSearchParams({
     action: "query", format: "json", generator: "search",
     gsrsearch: termino, gsrnamespace: "6", gsrlimit: "20",
-    prop: "imageinfo", iiprop: "url|extmetadata|mime", iiurlwidth: "2000",
+    prop: "imageinfo|categories", iiprop: "url|extmetadata|mime", iiurlwidth: "2000",
+    cllimit: "50",
   });
   return fetch(API + "?" + qs, { headers: { "User-Agent": UA } })
     .then((r) => r.json())
@@ -95,7 +111,7 @@ function slug(titulo) {
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
-    .slice(0, 48);
+    .slice(0, 64);
 }
 
 /* huella perceptual: evita dar de alta fotos casi iguales a las que ya hay */
@@ -139,6 +155,9 @@ for (const t of BUSQUEDAS) {
     if (!LIC_OK.test(lic)) continue;
     const fuente = "https://commons.wikimedia.org/wiki/" + p.title.replace(/ /g, "_");
     if (yaVistas.has(fuente)) continue;
+    const categorias = (p.categories || []).map((c) => c.title.replace("Category:", ""));
+    const pieCand = (limpio((md.ImageDescription || md.ObjectName || {}).value || "") || p.title.replace("File:", "")).slice(0, 70);
+    if (!esRelevante(p.title, pieCand, categorias)) continue;
     candidatas.push({
       titulo: p.title,
       url: ii.thumburl,
@@ -146,7 +165,7 @@ for (const t of BUSQUEDAS) {
       autor: limpio((md.Artist || {}).value || ""),
       /* pie de foto: la descripción de Commons o, si no hay, el título del archivo */
       pie: (limpio((md.ImageDescription || md.ObjectName || {}).value || "") ||
-        p.title.replace(/^File:/, "")).slice(0, 70),
+        p.title.replace(/^File:/, "")).slice(0, 120),
       fuente,
     });
   }
@@ -176,6 +195,8 @@ for (const c of candidatas.slice(0, MAX)) {
     });
     if (repetida) {
       console.log("  · descartada por parecerse a otra:", nombre);
+      try { rmSync(destino, { force: true }); } catch {}
+
       continue;
     }
 
@@ -210,7 +231,7 @@ for (const c of candidatas.slice(0, MAX)) {
   } catch (e) {
     console.warn("  ! fallo con", c.titulo, "→", e.message);
   } finally {
-    try { if (existsSync(tmp)) writeFileSync(tmp, ""); } catch {}
+    try { rmSync(tmp, { force: true }); } catch {}
   }
 }
 
@@ -239,3 +260,12 @@ for (const grupo of Object.keys(manifiesto.grupos)) {
 
 writeFileSync(rutaManifiesto, JSON.stringify(manifiesto, null, 2) + "\n", "utf8");
 console.log(`Listo: ${altas} altas, ${retiradas} retiradas. Portada: ${manifiesto.grupos.portada.length}, coche: ${manifiesto.grupos.coche.length}, galería: ${manifiesto.grupos.galeria.length}.`);
+
+/* resumen de créditos para docs/ (se reescribe en cada renovación) */
+const lineasCred = ["CRÉDITOS DE IMÁGENES", "", "Fotografías incorporadas desde Wikimedia Commons con licencia libre.", "Se actualiza en cada renovación automática.", ""];
+for (const k of Object.keys(manifiesto.creditos).sort()) {
+  const c = manifiesto.creditos[k];
+  if (!existsSync(join(carpeta, k + ".webp"))) continue;
+  lineasCred.push(`- imgs/${TEMPORADA}/${k}.webp — ${c.autor} (${c.lic})`, "  " + c.fuente);
+}
+writeFileSync(join(raiz, "docs", "Creditos-imagenes.txt"), lineasCred.join("\n") + "\n", "utf8");
