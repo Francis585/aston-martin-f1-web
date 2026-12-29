@@ -90,17 +90,51 @@ function esRelevante(titulo, pie, categorias) {
   return deF1 && piloto && !ajeno;
 }
 
-function buscar(termino) {
+const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* Wikimedia devuelve 429 o "search too busy" a menudo en ráfaga: reintenta
+   con espera creciente. Devuelve null si no hubo respuesta válida, para no
+   confundir un fallo de red con "no hay fotos nuevas". */
+async function buscar(termino) {
   const qs = new URLSearchParams({
     action: "query", format: "json", generator: "search",
     gsrsearch: termino, gsrnamespace: "6", gsrlimit: "20",
     prop: "imageinfo|categories", iiprop: "url|extmetadata|mime", iiurlwidth: "2000",
     cllimit: "50",
   });
-  return fetch(API + "?" + qs, { headers: { "User-Agent": UA } })
-    .then((r) => r.json())
-    .then((d) => Object.values((d.query || {}).pages || {}))
-    .catch(() => []);
+  const url = API + "?" + qs;
+  for (let intento = 1; intento <= 6; intento++) {
+    let r;
+    try {
+      r = await fetch(url, { headers: { "User-Agent": UA } });
+    } catch (e) {
+      console.warn("  · red:", e.message, "(intento " + intento + ")");
+      await esperar(3000 * intento);
+      continue;
+    }
+    if (r.status === 429) {
+      const ra = Number(r.headers.get("retry-after") || 0);
+      console.warn("  · 429 en «" + termino + "», espero", ra || 3 * intento, "s");
+      await esperar((ra ? ra * 1000 : 0) + 2000 * intento);
+      continue;
+    }
+    const texto = await r.text();
+    let d = null;
+    try { d = JSON.parse(texto); } catch { d = null; }
+    if (!d) { await esperar(2000 * intento); continue; }
+    if (d.error) {
+      if (/busy|limit|maxlag|timeout/i.test(String(d.error.code || ""))) {
+        console.warn("  · API ocupada:", d.error.code, "en «" + termino + "», reintento");
+        await esperar(3000 * intento);
+        continue;
+      }
+      console.warn("  ! búsqueda rechazada:", termino, d.error.code);
+      return null;
+    }
+    return Object.values((d.query || {}).pages || {});
+  }
+  console.warn("  ! búsqueda agotada sin respuesta:", termino);
+  return null;
 }
 
 function slug(titulo) {
@@ -144,8 +178,11 @@ if (!existsSync(carpeta)) mkdirSync(carpeta, { recursive: true });
 
 console.log("Buscando fotos nuevas…");
 const candidatas = [];
+let fallidas = 0;
 for (const t of BUSQUEDAS) {
+  await esperar(1200); /* cortesía con la API de Wikimedia */
   const paginas = await buscar(t);
+  if (paginas === null) { fallidas++; continue; }
   for (const p of paginas) {
     const ii = (p.imageinfo || [])[0];
     if (!ii || !ii.thumburl) continue;
@@ -172,8 +209,13 @@ for (const t of BUSQUEDAS) {
   if (candidatas.length >= MAX) break;
 }
 
+if (fallidas >= BUSQUEDAS.length) {
+  console.error("Ninguna búsqueda respondió (API de Wikimedia caída o limitada). No se toca nada.");
+  process.exit(1);
+}
 if (!candidatas.length) {
-  console.log("No hay fotos nuevas con licencia libre. Nada que hacer.");
+  console.log("No hay fotos nuevas con licencia libre. Nada que hacer." +
+    (fallidas ? " (aviso: " + fallidas + " de " + BUSQUEDAS.length + " búsquedas fallaron)" : ""));
 }
 
 let altas = 0;
